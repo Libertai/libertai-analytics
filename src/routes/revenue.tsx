@@ -21,7 +21,7 @@ function Revenue() {
 			<div>
 				<h1 className="text-2xl font-bold">Revenue</h1>
 				<p className="text-sm text-muted-foreground mt-1">
-					Fiat revenue: subscription MRR and prepaid credit topups (Revolut).
+					Revenue: subscription MRR, prepaid credit topups (Revolut) and x402 payments.
 				</p>
 			</div>
 			<DateFilterBar filter={filter} />

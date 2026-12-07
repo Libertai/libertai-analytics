@@ -13,6 +13,9 @@ type Response = {
 	credits_daily: MrrDay[];
 	topups_daily: TopupDay[];
 	total_topups: number;
+	// What x402 payers were charged per day, same month-start-widened window as topups_daily.
+	x402_daily: TopupDay[];
+	total_x402: number;
 };
 
 async function fetchRevenue(rangeDate: ChartDate): Promise<Response> {
@@ -28,6 +31,8 @@ async function fetchRevenue(rangeDate: ChartDate): Promise<Response> {
 		credits_daily: (res.data["credits_daily"] ?? []).map((d: MrrDay) => MrrDaySchema.parse(d)),
 		topups_daily: (res.data["topups_daily"] ?? []).map((t: TopupDay) => TopupDaySchema.parse(t)),
 		total_topups: res.data["total_topups"] ?? 0,
+		x402_daily: (res.data["x402_daily"] ?? []).map((t: TopupDay) => TopupDaySchema.parse(t)),
+		total_x402: res.data["total_x402"] ?? 0,
 	};
 }
 

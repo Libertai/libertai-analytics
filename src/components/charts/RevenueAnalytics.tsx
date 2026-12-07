@@ -21,6 +21,7 @@ export function RevenueAnalytics({ dates: pageDates }: { dates: ChartDate }) {
 	const data = useMemo(() => {
 		if (!deferredRevenue) return [];
 		const mtd = monthToDateTopups(deferredRevenue.topups_daily, dates);
+		const x402Mtd = monthToDateTopups(deferredRevenue.x402_daily, dates);
 		// The two rails are separate series and the chart is stacked, so the top edge is total MRR.
 		const creditsByDate = new Map(deferredRevenue.credits_daily.map((d) => [d.date, d.mrr]));
 		return deferredRevenue.daily.map((d) => ({
@@ -28,19 +29,21 @@ export function RevenueAnalytics({ dates: pageDates }: { dates: ChartDate }) {
 			"MRR (fiat)": d.mrr,
 			"MRR (credits)": creditsByDate.get(d.date) ?? 0,
 			"Topups (MTD)": mtd[d.date] ?? 0,
+			"x402 (MTD)": x402Mtd[d.date] ?? 0,
 		}));
 	}, [deferredRevenue, dates]);
 
 	return (
 		<Card>
 			<CardHeader>
-				<CardTitle>Revenue (MRR and prepaid topups)</CardTitle>
+				<CardTitle>Revenue (MRR, prepaid topups and x402)</CardTitle>
 				<CardDescription>
 					Monthly recurring revenue — nominal, VAT-inclusive for EUR. Fiat is Revolut card subscriptions; credits is
 					subscriptions billed against a prepaid balance, counting only subscribers who bought their credits (accounts
 					ever granted a voucher, and staff, are excluded — their balance was never paid for). Both rails count a
 					subscription until it lapses, so one already set to cancel still shows here and churns at period end. Topups
-					are completed Revolut credit purchases, accumulated within each calendar month.
+					are completed Revolut credit purchases, accumulated within each calendar month. x402 is what pay-per-request
+					payers were charged, accumulated the same way.
 				</CardDescription>
 			</CardHeader>
 			<CardContent className="max-md:px-3">
@@ -70,6 +73,11 @@ export function RevenueAnalytics({ dates: pageDates }: { dates: ChartDate }) {
 								{
 									number: revenue?.total_topups || 0,
 									description: "Topups in range",
+									formatter: formatUsd,
+								},
+								{
+									number: revenue?.total_x402 || 0,
+									description: "x402 in range",
 									formatter: formatUsd,
 								},
 							]}
