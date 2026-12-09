@@ -1,6 +1,7 @@
 import { CHART_TOOLTIP_PROPS, formatXAxis } from "@/utils/charts";
 import { formatLargeNumber, formatUsd, formatUsdCompact } from "@/utils/format";
 import { ChartRow, partialKey, splitPartialPeriod } from "@/utils/partialPeriod";
+import { hideZeroRuns } from "@/utils/zeroRuns";
 import { Area, AreaChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { SummaryCard, SummaryCards } from "./SummaryCards";
 import { useMemo, memo } from "react";
@@ -43,8 +44,8 @@ const COLORS = [
 const MultiModelChartContainer = memo((props: MultiModelChartContainerProps) => {
 	const { data, cards, selectedModels, mode, combineLabel, stacked, money } = props;
 	const chartData = useMemo(() => {
-		if (mode !== "combined") return data;
-		return data.map((row) => {
+		if (mode !== "combined") return hideZeroRuns(data);
+		const combined = data.map((row) => {
 			let total = 0;
 			Object.entries(row).forEach(([key, value]) => {
 				if (key === "date") return;
@@ -53,6 +54,7 @@ const MultiModelChartContainer = memo((props: MultiModelChartContainerProps) => 
 			});
 			return { date: row.date, [combineLabel ?? "Total"]: total };
 		});
+		return hideZeroRuns(combined);
 	}, [data, mode, selectedModels, combineLabel]);
 
 	const modelNames = useMemo(() => {
@@ -88,7 +90,7 @@ const MultiModelChartContainer = memo((props: MultiModelChartContainerProps) => 
 			let level = 0;
 			for (const name of modelsToShow) {
 				level += Number(row[name]) || 0;
-				out[name] = level;
+				out[name] = row[name] == null ? null : level;
 			}
 			return out;
 		});

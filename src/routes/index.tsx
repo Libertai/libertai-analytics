@@ -9,6 +9,7 @@ import { REQUEST_TYPES } from "@/config/requestTypes";
 import { formatCount, formatLargeNumber } from "@/utils/format";
 import { groupCumulativeTotal, groupCumulativePerModel } from "@/utils/cumulative";
 import { partialKey, splitPartialPeriod } from "@/utils/partialPeriod";
+import { hideZeroRuns } from "@/utils/zeroRuns";
 import {
 	averageDau,
 	describeWindow,
@@ -74,7 +75,9 @@ function Index() {
 	const deferredAllCalls = useDeferredValue(allCalls);
 
 	const cumulativeTotalData = useMemo(
-		() => splitPartialPeriod(deferredAllCalls.length === 0 ? [] : groupCumulativeTotal(deferredAllCalls, selectedDates)),
+		() => splitPartialPeriod(
+				deferredAllCalls.length === 0 ? [] : hideZeroRuns(groupCumulativeTotal(deferredAllCalls, selectedDates)),
+			),
 		[deferredAllCalls, selectedDates],
 	);
 

@@ -1,6 +1,7 @@
 import { CHART_TOOLTIP_PROPS, formatXAxis } from "@/utils/charts";
 import { formatLargeNumber } from "@/utils/format";
 import { ChartRow, partialKey, splitPartialPeriod } from "@/utils/partialPeriod";
+import { hideZeroRuns } from "@/utils/zeroRuns";
 import { Area, AreaChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { SummaryCard, SummaryCards } from "./SummaryCards";
 import { memo, useMemo } from "react";
@@ -13,14 +14,15 @@ type TokensChartContainerProps = {
 
 const TokensChartContainer = memo(({ data, cards, mode }: TokensChartContainerProps) => {
 	const chartData = useMemo(() => {
-		if (mode !== "combined") return data;
-		return data.map((row) => {
+		if (mode !== "combined") return hideZeroRuns(data);
+		const combined = data.map((row) => {
 			const total =
 				(Number(row.total_input_tokens) || 0) +
 				(Number(row.total_cached_tokens) || 0) +
 				(Number(row.total_output_tokens) || 0);
 			return { date: row.date, "Total tokens": total };
 		});
+		return hideZeroRuns(combined);
 	}, [data, mode]);
 
 	const series = useMemo(
