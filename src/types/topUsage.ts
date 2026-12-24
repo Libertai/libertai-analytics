@@ -37,7 +37,7 @@ export const GlobalActiveUsersStatsSchema = z.object({
 
 export type GlobalActiveUsersStats = z.infer<typeof GlobalActiveUsersStatsSchema>;
 
-export const TOP_USAGE_TYPES = ["api", "cli", "liberclaw", "chat"] as const;
+export const TOP_USAGE_TYPES = ["all", "api", "cli", "liberclaw", "chat"] as const;
 export type TopUsageType = (typeof TOP_USAGE_TYPES)[number];
 
 export const TOP_USAGE_SIZES = [10, 20, 30, 50] as const;
