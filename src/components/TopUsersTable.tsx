@@ -16,6 +16,7 @@ import {
 import { formatCount, formatUsd } from "@/utils/format";
 
 const TYPE_LABELS: Record<TopUsageType, string> = {
+	all: "All",
 	api: "API",
 	cli: "CLI",
 	liberclaw: "Liberclaw",
@@ -35,7 +36,7 @@ function formatDate(iso: string | null): string {
 }
 
 export function TopUsersTable({ dates }: { dates: ChartDate }) {
-	const [type, setType] = useState<TopUsageType>("api");
+	const [type, setType] = useState<TopUsageType>("all");
 	const [size, setSize] = useState<TopUsageSize>(10);
 	const [groupBy, setGroupBy] = useState<TopUsageGroup>("user");
 

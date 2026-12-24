@@ -9,9 +9,15 @@ async function fetchTopUsage(
 	groupBy: TopUsageGroup,
 	limit: number,
 ): Promise<GlobalTopUsageStats> {
-	const res = await api.get(
-		`/stats/global/top-users?type=${type}&start_date=${rangeDate.start_date}&end_date=${rangeDate.end_date}&group_by=${groupBy}&limit=${limit}`,
-	);
+	const params = new URLSearchParams({
+		start_date: rangeDate.start_date,
+		end_date: rangeDate.end_date,
+		group_by: groupBy,
+		limit: String(limit),
+	});
+	// "all" ranks every usage surface; the backend treats an omitted type as all.
+	if (type !== "all") params.set("type", type);
+	const res = await api.get(`/stats/global/top-users?${params.toString()}`);
 	return GlobalTopUsageStatsSchema.parse(res.data);
 }
 
