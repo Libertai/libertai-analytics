@@ -9,6 +9,10 @@ export const CREDITS_TIER_ORDER = ["free", "go", "plus", "max"];
 /** "free" -> "Free", "go" -> "Go", etc. — the chart series label. */
 export const segmentLabel = (segment: string): string => segment.charAt(0).toUpperCase() + segment.slice(1);
 
+// Current-plan labels that count as paid: subscription tiers and pay-as-you-go.
+const PAID_PLANS = ["go", "plus", "max", "payg"];
+export const isPaidPlan = (plan: string): boolean => PAID_PLANS.includes(plan);
+
 const timeframeDays = (rangeDate: ChartDate): number => {
 	const start = new Date(rangeDate.start_date);
 	const end = new Date(rangeDate.end_date);

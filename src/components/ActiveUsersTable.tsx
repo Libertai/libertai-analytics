@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@libertai/ui/table";
+import { Badge } from "@libertai/ui/badge";
 import { Button } from "@libertai/ui/button";
 import { useActiveUsersQuery } from "@/hooks/useActiveUsersQuery";
 import { ChartDate } from "@/types/dates";
 import { formatCount, formatUsd } from "@/utils/format";
+import { isPaidPlan, segmentLabel } from "@/utils/subscriptions";
 
 const PAGE_SIZE = 20;
 
@@ -45,6 +47,7 @@ export function ActiveUsersTable({ dates }: { dates: ChartDate }) {
 								<TableRow>
 									<TableHead className="w-12">#</TableHead>
 									<TableHead>User</TableHead>
+									<TableHead>Plan</TableHead>
 									<TableHead className="text-right">Spent</TableHead>
 									<TableHead className="text-right">Calls</TableHead>
 									<TableHead>First active</TableHead>
@@ -57,6 +60,9 @@ export function ActiveUsersTable({ dates }: { dates: ChartDate }) {
 									<TableRow key={`${user.user_label}-${i}`}>
 										<TableCell className="text-muted-foreground">#{page * PAGE_SIZE + i + 1}</TableCell>
 										<TableCell className="font-medium">{user.user_label}</TableCell>
+										<TableCell>
+											<Badge variant={isPaidPlan(user.plan) ? "info" : "outline"}>{segmentLabel(user.plan)}</Badge>
+										</TableCell>
 										<TableCell className="text-right">{formatUsd(user.credits_spent)}</TableCell>
 										<TableCell className="text-right">{formatCount(user.calls)}</TableCell>
 										<TableCell>{user.first_active_at?.slice(0, 10) ?? "-"}</TableCell>
