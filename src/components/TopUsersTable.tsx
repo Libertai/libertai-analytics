@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@libertai/ui/table";
+import { Badge } from "@libertai/ui/badge";
 import { Select } from "@/components/ui/select";
 import { ChartModeToggle } from "@/components/ChartModeToggle";
 import { useTopUsersQuery } from "@/hooks/useTopUsersQuery";
@@ -14,6 +15,7 @@ import {
 	TopUsageType,
 } from "@/types/topUsage";
 import { formatCount, formatUsd } from "@/utils/format";
+import { isPaidPlan, segmentLabel } from "@/utils/subscriptions";
 
 const TYPE_LABELS: Record<TopUsageType, string> = {
 	all: "All",
@@ -88,6 +90,7 @@ export function TopUsersTable({ dates }: { dates: ChartDate }) {
 								<TableRow>
 									<TableHead className="w-12">#</TableHead>
 									<TableHead>User</TableHead>
+									<TableHead>Plan</TableHead>
 									{showApiKey && <TableHead>API key</TableHead>}
 									<TableHead className="text-right">Spent</TableHead>
 									<TableHead className="text-right">Calls</TableHead>
@@ -100,6 +103,9 @@ export function TopUsersTable({ dates }: { dates: ChartDate }) {
 									<TableRow key={`${row.rank}-${row.user_label}`}>
 										<TableCell className="text-muted-foreground">#{row.rank}</TableCell>
 										<TableCell className="font-medium">{row.user_label}</TableCell>
+										<TableCell>
+											<Badge variant={isPaidPlan(row.plan) ? "info" : "outline"}>{segmentLabel(row.plan)}</Badge>
+										</TableCell>
 										{showApiKey && <TableCell className="font-mono text-xs">{row.api_key_label ?? "-"}</TableCell>}
 										<TableCell className="text-right">{formatUsd(row.credits_spent)}</TableCell>
 										<TableCell className="text-right">{formatCount(row.calls)}</TableCell>

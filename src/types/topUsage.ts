@@ -3,6 +3,7 @@ import { z } from "zod";
 export const TopUsageRowSchema = z.object({
 	rank: z.number(),
 	user_label: z.string(),
+	plan: z.string(),
 	api_key_label: z.string().nullable(),
 	credits_spent: z.number(),
 	calls: z.number(),
@@ -21,6 +22,7 @@ export type GlobalTopUsageStats = z.infer<typeof GlobalTopUsageStatsSchema>;
 
 export const ActiveUserRowSchema = z.object({
 	user_label: z.string(),
+	plan: z.string(),
 	credits_spent: z.number(),
 	calls: z.number(),
 	first_active_at: z.string().nullable(),
